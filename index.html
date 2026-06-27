@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>Calculadora JS</h1></header>
+
+
+    <main>
+        <section class='container-calculadora'>
+            <form action='#' method="POST">
+                <div class="sub-container-calculadora">
+                    <input type="number" id="n1">
+                    <select id="operacao" name="operacao" >
+                        <option value="Subtração">-</option>
+                        <option value="Multiplicação">*</option>
+                        <option value="Adição" selected>+</option>
+                        <option value="Divisão">/</option>
+                    </select>
+                    <input type="number" id="n2"> 
+
+                    <div class="btns">
+                        <a href="#" onclick="calcular()">Calcular</a>
+                        <a href="#" onclick="resetar()">Resetar</a>
+
+                        
+                    </div>
+                    <h2 id="resultado-final">teste</h2>
+                </div> 
+            </form>
+        </section>
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
