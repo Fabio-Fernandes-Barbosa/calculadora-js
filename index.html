@@ -1,41 +1,204 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
+<!doctype html>
+<html lang='pt-br'>
+  <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora JS</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header><h1>Calculadora JS</h1></header>
+    <meta charset="utf-8">
+    <title> Calculadora JS </title>
+    <style>
+      *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
 
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    padding:20px;
+}
 
-    <main>
-        <section class='container-calculadora'>
-            <form action='#' method="POST">
-                <div class="sub-container-calculadora">
-                    <input type="number" id="n1">
-                    <select id="operacao" name="operacao" >
-                        <option value="Subtração">-</option>
-                        <option value="Multiplicação">*</option>
-                        <option value="Adição" selected>+</option>
-                        <option value="Divisão">/</option>
-                    </select>
-                    <input type="number" id="n2"> 
+.visor{
+    width:100%;
+    display:flex;
+    justify-content:center;
+}
 
-                    <div class="btns">
-                        <a href="#" onclick="calcular()">Calcular</a>
-                        <a href="#" onclick="resetar()">Resetar</a>
+.container{
+    width:100%;
+    max-width:380px;
+    background:#1f2937;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
 
-                        
-                    </div>
-                    <h2 id="resultado-final">teste</h2>
-                </div> 
-            </form>
-        </section>
-    </main>
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
 
+.visor1{
+    grid-column:1/-1;
+}
 
-    <script src="script.js"></script>
-</body>
+.teste{
+    width:100%;
+    min-height:70px;
+    background:#111827;
+    border-radius:12px;
+    color:#fff;
+    font-size:2rem;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    padding:15px;
+    margin-bottom:10px;
+    overflow:hidden;
+}
+
+.numero{
+    height:60px;
+    border:none;
+    border-radius:12px;
+    background:#374151;
+    color:#fff;
+    font-size:1.2rem;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.numero:hover{
+    background:#4b5563;
+    transform:translateY(-2px);
+}
+
+.btns{
+    grid-column:1/-1;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.btns input{
+    height:55px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:#fff;
+    font-size:1.3rem;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btns input:hover{
+    background:#1d4ed8;
+}
+
+.btn-calculo{
+    grid-column:1/-1;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.btn-calculo input{
+    height:55px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.btn-calculo input:first-child{
+    background:#22c55e;
+    color:#fff;
+}
+
+.btn-calculo input:first-child:hover{
+    background:#16a34a;
+}
+
+.btn-calculo input:last-child{
+    background:#ef4444;
+    color:#fff;
+}
+
+.btn-calculo input:last-child:hover{
+    background:#dc2626;
+}
+
+.visor1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap:wrap;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.8rem;
+}
+
+@media(max-width:300px){
+
+    .container{
+        padding:18px;
+        gap:10px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .numero,
+    .btns input,
+    .btn-calculo input{
+        height:55px;
+        font-size:1rem;
+    }
+
+    .teste{
+        font-size:1.5rem;
+        min-height:60px;
+    }
+
+  }
+    </style>
+  </head>
+  <body>
+    <div class="visor">
+      
+      
+      <section class="container">
+        <div class="visor1" id="visor1"></div>
+        <input class="numero" onclick="escolhaNumero(1)" type="button" value="1">
+        <input class="numero" onclick="escolhaNumero(2)" type="button" value="2">
+        <input class="numero" onclick="escolhaNumero(3)"   type="button" value="3">
+        <input class="numero" onclick="escolhaNumero(4)" type="button" value="4">
+        <input class="numero" onclick="escolhaNumero(5)" type="button" value="5">
+        <input class="numero" onclick="escolhaNumero(6)" type="button" value="6">
+        <input class="numero" onclick="escolhaNumero(7)" type="button" value="7">
+        <input class="numero" onclick="escolhaNumero(8)" type="button" value="8">
+        <input class="numero" onclick="escolhaNumero(9)" type="button" value="9">
+        <input class="numero" onclick="escolhaNumero(10)" type="button" value="10">
+        <input class="numero" onclick="escolhaNumero(11)" type="button" value="11">
+        <input class="numero" onclick="escolhaNumero(12)" type="button" value="12">
+
+        <div class="btns">
+          <input type="button" onclick="operacao('+')" value="+" id="btnSoma">
+          <input type="button" onclick="operacao('-')" value="-">
+          <input type="button" onclick="operacao('*')" value="*">
+          <input type="button" onclick="operacao('/')" value="/">
+        </div>
+
+        <div class="btn-calculo">
+          <input type="button" value="Calcular" onclick="calcular()">
+          <input type="button" onclick="resetar()" value="Resetar">
+        </div>
+      </section>
+    </div>
+
+    
+  </body>
 </html>
